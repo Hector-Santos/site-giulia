@@ -1,0 +1,26 @@
+import { ReactNode } from 'react';
+import { Container, Content, Header } from './Modal.styles';
+
+type IModal = {
+  header?: ReactNode;
+  children?: ReactNode;
+  onClose?: () => void;
+  showModal: boolean;
+};
+
+const Modal = ({ header, children, showModal }: IModal) => {
+  return (
+    <>
+      {showModal && (
+        <Container data-testid="modal-container">
+          <Content>
+            <Header>{header}</Header>
+            {children}
+          </Content>
+        </Container>
+      )}
+    </>
+  );
+};
+
+export { Modal };

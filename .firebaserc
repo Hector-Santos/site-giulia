@@ -1,0 +1,15 @@
+{
+  "projects": {
+    "default": "site-giulia",
+    "site-giulia": "site-giulia"
+  },
+  "targets": {},
+  "etags": {},
+  "target": {
+    "site-giulia": {
+      "default": [
+        "site-giulia"
+      ]
+    }
+  }
+}
