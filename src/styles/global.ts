@@ -13,12 +13,11 @@ export const GlobalStyle = createGlobalStyle`
     padding: 0;
     min-height: 100%;
     width: 100%;
-    overflow-x: hidden;
   }
 
   body {
     position: relative;
-    background-color: #ffffff;
+    background-color: #eeeeee;
     font-family: Arial, Helvetica, sans-serif;
     -webkit-font-smoothing: antialiased;
   }

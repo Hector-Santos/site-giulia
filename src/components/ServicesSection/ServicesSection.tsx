@@ -1,75 +1,102 @@
 import React from 'react';
-import InstagramBadge from '../InstagramBadge/InstagramBadge';
-import ServiceItem, { ServiceVariant } from '../ServiceItem/ServiceItem';
 import * as Styled from './ServicesSection.styles';
 
-type ServiceConfig = {
-  label: string;
-  circleSize: number;
-  variant: ServiceVariant;
-  className: string;
+type Service = {
+  title: string;
+  description: string;
+  imageSide: 'left' | 'right';
+  imageUrl: string;
 };
 
-const services: ServiceConfig[] = [
+const placeholderText =
+  'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.';
+
+const services: Service[] = [
   {
-    label: 'EMDR',
-    circleSize: 144,
-    variant: 'left',
-    className: 'service-emdr',
+    title: 'EMDR',
+    description: placeholderText,
+    imageSide: 'right',
+    imageUrl: '/EMDR.png',
   },
   {
-    label: 'Terapia dos Esquemas',
-    circleSize: 144,
-    variant: 'leftWide',
-    className: 'service-schemas',
+    title: 'TERAPIA DOS ESQUEMAS',
+    description: placeholderText,
+    imageSide: 'left',
+    imageUrl: '/Esquemas.png',
   },
   {
-    label: 'Cognitivo-Comportamental',
-    circleSize: 144,
-    variant: 'leftLine',
-    className: 'service-cognitive',
+    title: 'COGNITIVO-COMPORTAMENTAL',
+    description: placeholderText,
+    imageSide: 'right',
+    imageUrl: '/TCC.png',
   },
   {
-    label: 'Online',
-    circleSize: 86,
-    variant: 'left',
-    className: 'service-online',
+    title: 'ONLINE',
+    description: placeholderText,
+    imageSide: 'left',
+    imageUrl: '/Online.png',
   },
   {
-    label: 'Individual',
-    circleSize: 144,
-    variant: 'right',
-    className: 'service-individual',
+    title: 'INDIVIDUAL',
+    description: placeholderText,
+    imageSide: 'right',
+    imageUrl: '/Individual.png',
   },
   {
-    label: 'Casal',
-    circleSize: 144,
-    variant: 'rightLabelLeft',
-    className: 'service-couple',
+    title: 'CASAL',
+    description: placeholderText,
+    imageSide: 'left',
+    imageUrl: '/Casal.png',
   },
   {
-    label: 'Família',
-    circleSize: 144,
-    variant: 'rightLabelLeft',
-    className: 'service-family',
+    title: 'FAMÍLIA',
+    description: placeholderText,
+    imageSide: 'right',
+    imageUrl: '/Familia.png',
   },
 ];
+
+const ServiceBlock: React.FC<Service> = ({
+  title,
+  description,
+  imageSide,
+  imageUrl,
+}) => {
+  const image = (
+    <Styled.ImageCell>
+      <Styled.ServiceImage
+        size={1}
+        imageUrl={imageUrl}
+        alt={`Imagem ${title}`}
+      />
+    </Styled.ImageCell>
+  );
+
+  const text = (
+    <Styled.TextColumn>
+      <Styled.ServiceTitle>{title}</Styled.ServiceTitle>
+      <Styled.ServiceDescription>{description}</Styled.ServiceDescription>
+    </Styled.TextColumn>
+  );
+
+  return (
+    <Styled.ServiceRow>
+      <Styled.ServiceContent $imageSide={imageSide}>
+        {imageSide === 'left' ? image : text}
+        {imageSide === 'left' ? text : image}
+      </Styled.ServiceContent>
+    </Styled.ServiceRow>
+  );
+};
 
 const ServicesSection: React.FC = () => {
   return (
     <Styled.Section>
-      <Styled.InstagramPosition>
-        <InstagramBadge />
-      </Styled.InstagramPosition>
-      {services.map((service) => (
-        <ServiceItem
-          key={service.label}
-          label={service.label}
-          circleSize={service.circleSize}
-          variant={service.variant}
-          className={service.className}
-        />
-      ))}
+      <Styled.ServicesList>
+        {services.map((service) => (
+          <ServiceBlock key={service.title} {...service} />
+        ))}
+      </Styled.ServicesList>
     </Styled.Section>
   );
 };

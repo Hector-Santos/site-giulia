@@ -30,6 +30,7 @@ const ServiceItem: React.FC<ServiceItemProps> = ({
   return (
     <Styled.Item $variant={variant} className={className}>
       <CircleImage size={circleSize} imageUrl={imageUrl} alt={alt ?? label} />
+      {variant === 'leftLine' && <Styled.ConnectorLine aria-hidden="true" />}
       <Styled.Label>{label}</Styled.Label>
     </Styled.Item>
   );

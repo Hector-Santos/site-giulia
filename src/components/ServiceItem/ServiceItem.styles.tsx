@@ -16,11 +16,9 @@ const rightLayout = css`
 `;
 
 export const Item = styled.div<ItemProps>`
-  position: absolute;
-  z-index: 1;
   display: flex;
   gap: 18px;
-  color: #080808;
+  color: #1f1f1f;
 
   ${({ $variant }) => ($variant === 'right' || $variant === 'rightLabelLeft') && rightLayout}
   ${({ $variant }) => $variant !== 'right' && $variant !== 'rightLabelLeft' && leftLayout}
@@ -34,17 +32,7 @@ export const Item = styled.div<ItemProps>`
   ${({ $variant }) =>
     $variant === 'leftLine' &&
     css`
-      gap: 18px;
-
-      &::before {
-        content: '';
-        position: absolute;
-        top: 40px;
-        left: 132px;
-        width: 410px;
-        height: 2px;
-        background: #191919;
-      }
+      gap: 0;
     `}
 
   ${({ $variant }) =>
@@ -54,11 +42,19 @@ export const Item = styled.div<ItemProps>`
     `}
 `;
 
+export const ConnectorLine = styled.span`
+  width: clamp(120px, 34vw, 410px);
+  height: 2px;
+  margin: 0 18px;
+  background: #768226;
+  flex: 0 1 auto;
+`;
+
 export const Label = styled.p`
   position: relative;
   z-index: 1;
   max-width: 300px;
-  color: #050505;
+  color: #1f1f1f;
   font-size: 23px;
   font-weight: 900;
   line-height: 1.08;

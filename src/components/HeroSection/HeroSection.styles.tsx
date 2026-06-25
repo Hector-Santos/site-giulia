@@ -1,86 +1,117 @@
 import styled from 'styled-components';
 
-export const Hero = styled.section`
-  position: relative;
-  min-height: 448px;
-  background: #c9cf8a;
-  overflow: hidden;
-
-  &::after {
-    content: '';
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: -1px;
-    height: 122px;
-    background: #ffffff;
-    clip-path: polygon(0 35%, 100% 77%, 100% 100%, 0 100%);
-    z-index: 0;
-  }
-`;
-
-export const LogoMark = styled.div`
-  position: absolute;
-  top: 56px;
-  left: 84px;
-  width: 86px;
-  height: 86px;
-  border-radius: 50%;
-  background: #f8c8a4;
+export const HeroSection = styled.section`
+  height: 400px;
+  padding: 0px 30px 0px 30px;
+  box-sizing: border-box;
   display: flex;
   align-items: center;
+  justify-content: space-between; 
+  position: relative;
+`;
+
+export const LeftColumn = styled.div`
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 30%;
+  align-items: center;
   justify-content: center;
-  color: #111111;
-  font-size: 20px;
-  font-weight: 800;
-  z-index: 2;
-`;
+  
 
-export const Intro = styled.div`
-  position: absolute;
-  top: 242px;
-  left: 56px;
-  z-index: 2;
-`;
-
-export const Title = styled.h1`
-  color: #050505;
-  font-size: 30px;
-  font-weight: 900;
-  line-height: 1;
-`;
-
-export const Subtitle = styled.p`
-  margin-top: 7px;
-  color: #050505;
-  font-size: 18px;
-  font-weight: 900;
-  line-height: 1;
-`;
-
-export const Crp = styled.p`
-  margin-top: 8px;
-  color: #050505;
-  font-size: 10px;
-  font-weight: 900;
-  line-height: 1;
-`;
-
-export const PortraitArea = styled.div`
-  position: absolute;
-  right: 46px;
-  top: 122px;
-  z-index: 2;
-
-  > div {
-    border: 5px solid #f28b33;
-    box-sizing: border-box;
+  @media (max-width: 620px) {
+    gap: 24px;
   }
 `;
 
-export const WhatsAppBox = styled.div`
-  position: absolute;
-  left: 56px;
-  bottom: 28px;
-  z-index: 3;
+
+export const MiddleColumn = styled.div`
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: left;
+  padding-top: 10%;
+  height: 100%;
+  gap: 5%;
+  width: 35%;
+`;
+
+export const RightColumn = styled.div`
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 30%;
+  @media (max-width: 620px) {
+    gap: 24px;
+  }
+`;
+
+
+export const LogoFrame = styled.div`
+  width:100%;
+  height: auto;
+  align-self: start;
+  justify-self: center;
+  margin-bottom: 10%;  
+`;
+
+export const LogoImage = styled.img`
+  width: 100%;
+  height: 100%;
+`;
+
+export const IdentityFrame = styled.div`
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  align-self: center;
+  gap: 4px;
+`;
+
+export const PortraitFrame = styled.div`
+position: absolute;
+right: 30px;
+bottom: -30px;  
+ 
+`;
+
+export const PortraitImage = styled.img`
+  max-height: 450px;
+  height: 35vw;
+`;
+
+export const WhatsAppRow = styled.div`
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  justify-content: end;
+  align-self: end;
+
+  `;
+
+export const InstagramRow = styled.div`
+  align-items: center;
+  display: flex;
+  align-self: start;
+`;
+
+export const IconFrame = styled.div`
+  width: 25%;
+ 
+`;
+
+export const IconImage = styled.img`
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+`;
+
+export const ContactText = styled.p`
+  color: #b02c0c;
+  font-size: clamp(0.5rem, 2.5vw, 2rem);
+  font-weight: 800;
+  white-space: nowrap;
+  margin-bottom: 2%;
 `;

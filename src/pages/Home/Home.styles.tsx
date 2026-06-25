@@ -3,23 +3,23 @@ import styled from 'styled-components';
 export const PageShell = styled.main`
   min-height: 100vh;
   width: 100%;
-  background: #ffffff;
+  background: #eeeeee;
+  display: flex;
+  justify-content: center;
 `;
 
 export const HomeContainer = styled.div`
   position: relative;
   width: 100%;
-  height: 406.884vw;
+  max-width: 1200px;
   box-sizing: border-box;
   background: #ffffff;
   overflow: hidden;
 `;
 
-export const DesignStage = styled.div`
-  width: 552px;
-  min-height: 2246px;
-  transform: scale(calc(100vw / 552));
-  transform-origin: top left;
+export const ContentLayer = styled.div`
+  position: relative;
+  z-index: 1;
 `;
 
 export const Image = styled.img`

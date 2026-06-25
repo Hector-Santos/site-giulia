@@ -2,51 +2,59 @@ import styled from 'styled-components';
 
 export const Footer = styled.footer`
   position: relative;
-  min-height: 420px;
-  overflow: hidden;
-  background: #ffffff;
-
-  &::before {
-    content: '';
-    position: absolute;
-    inset: 126px 0 0;
-    background: #c9cf8a;
-    clip-path: polygon(0 39%, 100% 0, 100% 100%, 0 100%);
-  }
+  padding: clamp(3rem, 8vw, 6.5rem) clamp(1.35rem, 7vw, 4.5rem)
+    clamp(5rem, 12vw, 9rem);
+  box-sizing: border-box;
 `;
 
 export const Panel = styled.div`
-  position: absolute;
-  left: 56px;
-  right: 56px;
-  top: 168px;
-  min-height: 166px;
-  padding: 16px 28px 18px;
+  width: min(100%, 64rem);
+  margin-inline: auto;
+  padding: clamp(1rem, 3.5vw, 2rem) clamp(1rem, 5vw, 3rem);
   box-sizing: border-box;
   background: #f8c8a4;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 22px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 5vw, 4.5rem);
+
+  @media (max-width: 34rem) {
+    gap: clamp(0.75rem, 3vw, 1.25rem);
+  }
 `;
 
 export const Item = styled.div`
+  min-width: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: flex-start;
-  gap: 12px;
+  gap: clamp(0.45rem, 1.5vw, 0.85rem);
   text-align: center;
 `;
 
 export const IconPlaceholder = styled.div`
-  width: 76px;
-  height: 76px;
+  width: min(100%, clamp(4.5rem, 13vw, 7.5rem));
+  aspect-ratio: 1;
   background: #ffffff;
+  border-radius: 0.2rem;
+  display: grid;
+  place-items: center;
+
+  &::after {
+    content: 'IMAGE';
+    color: #768226;
+    font-size: clamp(0.55rem, 1.2vw, 0.75rem);
+    font-weight: 900;
+    line-height: 1;
+  }
 `;
 
 export const ItemLabel = styled.p`
-  color: #050505;
-  font-size: 14px;
+  max-width: 100%;
+  color: #1f1f1f;
+  font-size: clamp(0.62rem, 1.5vw, 0.95rem);
   font-weight: 900;
-  line-height: 1.2;
+  line-height: 1.15;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
 `;
